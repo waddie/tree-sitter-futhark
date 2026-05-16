@@ -10,13 +10,11 @@ const QUALSYMBOL = choice(seq(QUALS, SYMBOL), BACKTICKED);
 module.exports = grammar({
   name: "futhark",
 
-  extras: ($, original) => [...original, $._comment],
+  extras: ($, original) => [...original, $.comment],
 
   word: ($) => $.name,
 
-  precedences: () => [
-    ["neg", "mult", "add", "trailing_exp"],
-  ],
+  precedences: () => [["neg", "mult", "add", "trailing_exp"]],
 
   rules: {
     source_file: ($) => repeat($._dec),
@@ -58,23 +56,13 @@ module.exports = grammar({
     neg: ($) => prec("neg", seq("-", $._exp)),
 
     if: ($) =>
-      prec(
-        "trailing_exp",
-        seq(
-          "if",
-          $._exp,
-          "then",
-          $._exp,
-          "else",
-          $._exp,
-        ),
-      ),
+      prec("trailing_exp", seq("if", $._exp, "then", $._exp, "else", $._exp)),
 
     name: () => token(NAME),
     symbol: () => token(SYMBOL),
     qualname: () => token(QUALNAME),
     qualsymbol: () => token(QUALSYMBOL),
 
-    _comment: () => /--.*\n/,
+    comment: (_) => /--[^\n]*/,
   },
 });
