@@ -1,0 +1,38 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "futhark",
+      "camelcase": "Futhark",
+      "title": "Futhark",
+      "scope": "source.futhark",
+      "file-types": ["fut"],
+      "injection-regex": "^futhark$",
+      "class-name": "TreeSitterFuthark"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Futhark grammar for tree-sitter",
+    "authors": [
+      {
+        "name": "wstevick",
+        "url": "https://github.com/wstevick"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/wstevick/tree-sitter-futhark"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": true,
+    "java": false,
+    "node": true,
+    "python": true,
+    "rust": true,
+    "swift": true,
+    "zig": false
+  }
+}

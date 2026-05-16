@@ -1,4 +1,5 @@
 {
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/grammar.schema.json",
   "name": "futhark",
   "word": "name",
   "rules": {
@@ -483,9 +484,9 @@
         ]
       }
     },
-    "_comment": {
+    "comment": {
       "type": "PATTERN",
-      "value": "--.*\\n"
+      "value": "--[^\\n]*"
     }
   },
   "extras": [
@@ -495,7 +496,7 @@
     },
     {
       "type": "SYMBOL",
-      "name": "_comment"
+      "name": "comment"
     }
   ],
   "conflicts": [],
@@ -521,6 +522,6 @@
   ],
   "externals": [],
   "inline": [],
-  "supertypes": []
+  "supertypes": [],
+  "reserved": {}
 }
-
